@@ -7,6 +7,14 @@ import { getSum } from './number.ts'
  * value or 0 rather than undefined
  */
 export class CountMap<T> {
+  static from<T>(list: Iterable<T>, getCount?: (item: T) => number) {
+    const map = new CountMap<T>()
+    for (const item of list) {
+      map.add(item, getCount ? getCount(item) : 1)
+    }
+    return map
+  }
+
   public map: Map<T, number>
   constructor(initial: [T, number][] = []) {
     this.map = new Map(initial)

@@ -11,6 +11,9 @@
     "esModuleInterop": true,
     "lib": [
       "ESNext"
+    ],
+    "types": [
+      "node"
     ]
   }
 }

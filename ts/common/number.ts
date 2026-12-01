@@ -79,6 +79,7 @@ export function lcm(a: number, b: number) {
 
 export const max = (a: number, b: number) => Math.max(a, b)
 export const sum = (a: number, b: number) => a + b
+export const mul = (a: number, b: number) => a * b
 
 /**
  * Get the max from a list of numbers
@@ -89,4 +90,8 @@ export function getMax(numbers: number[]) {
 
 export function getSum(numbers: number[]) {
   return numbers.reduce(sum, 0)
+}
+
+export function getProduct(numbers: number[]) {
+  return numbers.length === 1 ? numbers[0] : numbers.reduce(mul)
 }
