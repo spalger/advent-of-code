@@ -34,8 +34,13 @@ export class CountMap<T> {
    * Increment the value for some key by `count`, if the key doesn't exist
    * it's value becomes `count`
    */
-  add(key: T, count: number) {
-    this.map.set(key, this.get(key) + count)
+  add(key: T, incr: number) {
+    const count = this.get(key) + incr
+    if (count === 0) {
+      this.map.delete(key)
+    } else {
+      this.map.set(key, count)
+    }
   }
 
   /**
@@ -46,14 +51,14 @@ export class CountMap<T> {
   }
 
   /**
-   * Clears the value for some key
+   * Clears the value for some key, equivalent of setting the count for the key to 0
    */
   delete(key: T) {
     this.map.delete(key)
   }
 
   /**
-   * The number of keys in the map
+   * The number of non-zero keys in the map
    */
   get size() {
     return this.map.size
@@ -67,7 +72,7 @@ export class CountMap<T> {
   }
 
   /**
-   * Support iterating over the maps keys and values just like a normal map
+   * Support iterating over the maps keys and values just like a normal map, note that any key with the value of zero has no entry
    */
   [Symbol.iterator]() {
     return this.map[Symbol.iterator]()
